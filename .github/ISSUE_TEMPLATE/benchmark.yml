@@ -1,0 +1,64 @@
+name: Benchmark on your hardware
+description: Add a row to the performance table
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The table in `docs/performance.md` is one machine. Measurements from
+        other GPUs are the most useful contribution to this repo — TensorRT's
+        tactic selection changes noticeably across architectures, and the
+        interesting part is usually where the first two decimal digits diverge.
+
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      placeholder: RTX 4060 Ti 16GB (sm_89)
+    validations:
+      required: true
+
+  - type: input
+    id: stack
+    attributes:
+      label: Driver / CUDA / TensorRT
+      placeholder: 621.47 / 12.6 / 10.13.3
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS and CPU
+      placeholder: Windows 11 23H2, i5-13400
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: benchmark.py output
+      description: |
+        `python examples/benchmark.py your.engine --iters 500`
+        Paste the whole thing, including the compute capability line.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model and input shape
+      placeholder: YOLOv8n, FP16, 1x3x320x320
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything unusual
+      description: |
+        Laptop (power-limited)? Shared GPU? Different PCIe width? Anything
+        that would make the number not comparable.
+    validations:
+      required: false

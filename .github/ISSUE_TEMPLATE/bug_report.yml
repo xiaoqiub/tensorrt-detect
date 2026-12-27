@@ -1,0 +1,71 @@
+name: Bug report
+description: Something behaves differently than documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: run `python tests/test_math.py` and
+        `python examples/benchmark.py <your.engine>` and paste both outputs.
+        Most "wrong boxes" reports turn out to be a preprocessing mismatch,
+        and those two commands rule it out.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The actual behaviour, with the exact error text if there is one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: |
+        The shortest script that shows the problem. If it needs a specific
+        frame to reproduce, describe what is in it rather than uploading the
+        frame.
+      render: python
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and driver
+      placeholder: RTX 3060 12GB, driver 621.47
+    validations:
+      required: true
+
+  - type: input
+    id: stack
+    attributes:
+      label: CUDA / TensorRT / Python
+      placeholder: CUDA 12.6, TensorRT 10.13.3, Python 3.12.10
+    validations:
+      required: true
+
+  - type: input
+    id: shape
+    attributes:
+      label: Engine input shape
+      placeholder: 1x3x320x320
+    validations:
+      required: false
+
+  - type: textarea
+    id: verbose
+    attributes:
+      label: trtexec --verbose header (if accuracy-related)
+      description: First 30 lines is enough — tensor names and shapes live there.
+      render: shell
+    validations:
+      required: false

@@ -1,5 +1,9 @@
 # tensorrt-detect
 
+[![test](https://github.com/xiaoqiub/tensorrt-detect/actions/workflows/test.yml/badge.svg)](https://github.com/xiaoqiub/tensorrt-detect/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
+
 Real-time object detection on screen captures, built on TensorRT.
 **~1.9 ms end-to-end** on an RTX 3060 at 320×320.
 
